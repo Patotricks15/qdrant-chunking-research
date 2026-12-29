@@ -1,0 +1,42 @@
+{
+  "dataset": "scifact",
+  "subset_documents": 1000,
+  "included_queries": 70,
+  "rows": [
+    {
+      "method": "full_document",
+      "vectors": 1000,
+      "ndcg10": 0.7878811617232859,
+      "recall10": 0.8857142857142857,
+      "ms_per_query": 0.7316722999738496
+    },
+    {
+      "method": "64_overlap_0",
+      "vectors": 3616,
+      "ndcg10": 0.8088840123002091,
+      "recall10": 0.9428571428571428,
+      "ms_per_query": 1.4436768571093646
+    },
+    {
+      "method": "64_overlap_16",
+      "vectors": 4256,
+      "ndcg10": 0.812229729370811,
+      "recall10": 0.9428571428571428,
+      "ms_per_query": 2.0996731285517205
+    },
+    {
+      "method": "128_overlap_0",
+      "vectors": 2074,
+      "ndcg10": 0.801618820630977,
+      "recall10": 0.9,
+      "ms_per_query": 0.8865063714308364
+    },
+    {
+      "method": "128_overlap_32",
+      "vectors": 2246,
+      "ndcg10": 0.8014291357070881,
+      "recall10": 0.9142857142857143,
+      "ms_per_query": 0.9122069142904365
+    }
+  ]
+}
