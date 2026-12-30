@@ -18,7 +18,7 @@ REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 
 
 def chunks(data, size, overlap):
-    if not 0 <= overlap < size:
+    if size <= 0 or not 0 <= overlap < size:
         raise ValueError("Chunk overlap must be smaller than chunk size")
     texts, doc_positions = [], []
     for i, record in enumerate(data["corpus"]):

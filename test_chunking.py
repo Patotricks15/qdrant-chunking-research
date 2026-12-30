@@ -19,6 +19,8 @@ class ChunkingTests(unittest.TestCase):
     def test_invalid_overlap_is_rejected(self):
         with self.assertRaises(ValueError):
             chunks({"corpus": []}, 3, 3)
+        with self.assertRaises(ValueError):
+            chunks({"corpus": []}, 0, 0)
 
 
 if __name__ == "__main__":

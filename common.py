@@ -132,17 +132,18 @@ def search(name: str, vectors: np.ndarray, *, limit=10, exact=False, ef=64, quer
     return [[(int(p["id"]), float(p["score"])) for p in row["points"]] for row in results], elapsed
 
 
-def metrics(rankings, dataset: dict, query_indices=None):
+def metrics(rankings, dataset: dict, query_indices=None, *, k=10):
     if query_indices is None:
         query_indices = range(len(dataset["query_ids"]))
     ndcgs, recalls = [], []
     for ranking, qi in zip(rankings, query_indices, strict=True):
         labels = dataset["qrels"][dataset["query_ids"][qi]]
-        grades = np.asarray([labels.get(dataset["doc_ids"][idx], 0) for idx, _ in ranking])
-        ideal = np.asarray(sorted(labels.values(), reverse=True)[:len(ranking)])
+        grades = np.asarray([labels.get(dataset["doc_ids"][idx], 0) for idx, _ in ranking[:k]])
+        ideal = np.asarray(sorted(labels.values(), reverse=True)[:k])
         discount = 1 / np.log2(np.arange(len(ranking)) + 2)
-        numerator = np.sum((2 ** grades - 1) * discount)
-        denominator = np.sum((2 ** ideal - 1) * discount[:len(ideal)])
+        numerator = np.sum((2 ** grades - 1) * discount[:len(grades)])
+        ideal_discount = 1 / np.log2(np.arange(len(ideal)) + 2)
+        denominator = np.sum((2 ** ideal - 1) * ideal_discount)
         ndcgs.append(float(numerator / denominator) if denominator else 0.0)
         recalls.append(float(np.count_nonzero(grades) / len(labels)))
     return np.asarray(ndcgs), np.asarray(recalls)
